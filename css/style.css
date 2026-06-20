@@ -1,0 +1,1074 @@
+/* ============================================================
+   style.css — Maxwell Plant Hire
+   External Stylesheet | WEDE5020 POE Part 2
+   Author: ST10501228
+   Mining palette: Steel Blue + Safety Orange + Earth Amber
+   ============================================================ */
+
+/* ============================================================
+   1. GOOGLE FONTS & CSS RESET
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ============================================================
+   2. CUSTOM PROPERTIES — Mining Colour System
+   ============================================================
+   THREE CORE COLOURS:
+   1. STEEL BLUE  — structural, trustworthy, industrial depth
+   2. SAFETY ORANGE — action, CTA, accent, brand energy
+   3. EARTH AMBER  — earthy ore, warmth, mining heritage
+   ============================================================ */
+:root {
+
+    /* ── STEEL BLUE ramp ── */
+    --blue-950:  #050D16;
+    --blue-900:  #091523;
+    --blue-800:  #0E2035;
+    --blue-700:  #152D4A;
+    --blue-600:  #1E3F63;
+    --blue-500:  #28547E;
+    --blue-400:  #3A6E9E;
+    --blue-300:  #5A8FB8;
+    --blue-200:  #8BBAD4;
+    --blue-100:  #BDD7EA;
+    --blue-50:   #E4EFF7;
+
+    /* ── SAFETY ORANGE ramp ── */
+    --orange-900:  #5C1F00;
+    --orange-800:  #8C3200;
+    --orange-700:  #B84500;
+    --orange-600:  #D95600;
+    --orange-500:  #E8630A;   /* primary orange */
+    --orange-400:  #F07830;
+    --orange-300:  #F89560;
+    --orange-200:  #FBB898;
+    --orange-100:  #FDDBCC;
+    --orange-50:   #FEF0E8;
+
+    /* ── EARTH AMBER ramp (ore / dust / mining soil) ── */
+    --amber-900:  #2A1800;
+    --amber-800:  #4A2D00;
+    --amber-700:  #6E4400;
+    --amber-600:  #935C00;
+    --amber-500:  #B87400;   /* primary amber */
+    --amber-400:  #D48E1A;
+    --amber-300:  #E8AB3A;
+    --amber-200:  #F2C96A;
+    --amber-100:  #F8E2A8;
+    --amber-50:   #FDF5E0;
+
+    /* ── Semantic aliases ── */
+    --color-primary:       var(--orange-500);
+    --color-primary-hover: var(--orange-600);
+    --color-primary-soft:  rgba(232, 99, 10, 0.10);
+    --color-primary-line:  rgba(232, 99, 10, 0.30);
+
+    --color-accent:        var(--amber-500);
+    --color-accent-hover:  var(--amber-600);
+    --color-accent-soft:   rgba(184, 116, 0, 0.10);
+
+    --color-structure:     var(--blue-700);
+    --color-structure-mid: var(--blue-600);
+    --color-structure-deep:var(--blue-800);
+
+    /* ── Surfaces ── */
+    --surface:    #FFFFFF;
+    --surface-2:  #F5F8FB;
+    --surface-3:  #EBF1F7;
+    --body-bg:    #EDF2F7;   /* cool blue-tinted page bg */
+
+    /* ── Text ── */
+    --text-primary: var(--blue-900);
+    --text-body:    #253545;
+    --text-muted:   #4D6B83;
+    --text-faint:   #8AABB8;
+
+    /* ── Borders ── */
+    --border-soft:   rgba(14, 32, 53, 0.08);
+    --border-mid:    rgba(14, 32, 53, 0.14);
+    --border-strong: rgba(14, 32, 53, 0.24);
+
+    /* ── Typography ── */
+    --font-display: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+    --font-body:    'Inter', 'Segoe UI', system-ui, sans-serif;
+
+    /* ── Type scale ── */
+    --fs-xs:   0.72rem;
+    --fs-sm:   0.85rem;
+    --fs-base: 1rem;
+    --fs-md:   1.05rem;
+    --fs-lg:   1.25rem;
+    --fs-xl:   1.6rem;
+    --fs-2xl:  2.1rem;
+    --fs-3xl:  2.8rem;
+
+    /* ── Spacing ── */
+    --sp-xs:  0.4rem;
+    --sp-sm:  0.85rem;
+    --sp-md:  1.4rem;
+    --sp-lg:  2.2rem;
+    --sp-xl:  3.8rem;
+
+    /* ── Layout ── */
+    --max-w:     1080px;
+    --radius:    6px;
+    --radius-lg: 12px;
+
+    /* ── Motion ── */
+    --ease:     cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --t-fast:   0.15s var(--ease);
+    --t-med:    0.28s var(--ease);
+    --t-slow:   0.45s var(--ease-out);
+
+    /* ── Elevation ── */
+    --shadow-xs: 0 1px 3px rgba(9,21,35,0.07), 0 1px 2px rgba(9,21,35,0.04);
+    --shadow-sm: 0 2px 8px rgba(9,21,35,0.09), 0 1px 3px rgba(9,21,35,0.05);
+    --shadow-md: 0 6px 24px rgba(9,21,35,0.11), 0 2px 8px rgba(9,21,35,0.06);
+    --shadow-lg: 0 16px 48px rgba(9,21,35,0.14), 0 4px 16px rgba(9,21,35,0.07);
+    --shadow-nav: 0 1px 0 var(--border-soft), 0 4px 16px rgba(9,21,35,0.08);
+}
+
+
+/* ============================================================
+   3. BASE & DEFAULT STYLES
+   ============================================================ */
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: var(--fs-base);
+    font-weight: 400;
+    line-height: 1.75;
+    color: var(--text-body);
+    background-color: var(--body-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Thin amber + orange top stripe — mining brand mark */
+body::before {
+    content: '';
+    display: block;
+    height: 4px;
+    background: linear-gradient(
+        90deg,
+        var(--blue-700)   0%,
+        var(--orange-500) 45%,
+        var(--amber-500)  100%
+    );
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 300;
+}
+
+/* ── Links ── */
+a {
+    color: var(--orange-500);
+    text-decoration: none;
+    transition: color var(--t-fast), opacity var(--t-fast);
+}
+
+a:hover   { color: var(--orange-600); text-decoration: underline; }
+a:focus   { outline: 2px solid var(--orange-500); outline-offset: 3px; border-radius: 3px; }
+a:visited { color: var(--blue-400); }
+a:active  { color: var(--orange-700); opacity: 0.82; }
+
+/* ── Headings ── */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: 0.025em;
+    color: var(--text-primary);
+    margin-bottom: var(--sp-sm);
+}
+
+h1 {
+    font-size: var(--fs-3xl);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+h2 {
+    font-size: var(--fs-2xl);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+h3 {
+    font-size: var(--fs-xl);
+    font-weight: 600;
+    color: var(--blue-600);
+}
+
+p {
+    font-size: var(--fs-md);
+    line-height: 1.82;
+    color: var(--text-body);
+    margin-bottom: var(--sp-sm);
+}
+
+ul, ol {
+    padding-left: var(--sp-md);
+    margin-bottom: var(--sp-sm);
+}
+
+li {
+    font-size: var(--fs-md);
+    line-height: 1.75;
+    color: var(--text-body);
+    margin-bottom: 0.3rem;
+}
+
+strong { font-weight: 600; color: var(--text-primary); }
+em     { font-style: italic; color: var(--text-muted); }
+
+hr {
+    border: none;
+    border-top: 1px solid var(--border-soft);
+    margin: var(--sp-lg) 0;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--radius);
+}
+
+figcaption {
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    margin-top: var(--sp-xs);
+    letter-spacing: 0.01em;
+}
+
+figure { display: inline-block; margin-bottom: var(--sp-md); }
+
+
+/* ============================================================
+   4. LAYOUT WRAPPER
+   ============================================================ */
+header {
+    width: 100%;
+    background-color: var(--blue-800);
+    box-shadow: var(--shadow-nav);
+    position: sticky;
+    top: 4px; /* sits below the brand stripe */
+    z-index: 100;
+    border-bottom: 3px solid var(--orange-500);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--sp-sm) var(--sp-lg);
+}
+
+header img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    border-radius: 0;
+    flex-shrink: 0;
+    transition: opacity var(--t-fast), transform var(--t-fast);
+    filter: brightness(1.05);
+}
+
+header img:hover {
+    opacity: 0.92;
+    transform: scale(1.03);
+}
+
+header div[align="right"] {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+main, footer {
+    max-width: var(--max-w);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--sp-lg);
+    padding-right: var(--sp-lg);
+}
+
+main {
+    padding-top: var(--sp-xl);
+    padding-bottom: var(--sp-xl);
+    min-height: 62vh;
+}
+
+footer {
+    max-width: 100%;
+    background: linear-gradient(
+        135deg,
+        var(--blue-900) 0%,
+        var(--blue-800) 55%,
+        var(--blue-700) 100%
+    );
+    color: var(--blue-100);
+    font-family: var(--font-display);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: var(--sp-md) var(--sp-lg);
+    border-top: 3px solid var(--orange-500);
+    position: relative;
+}
+
+/* Amber underline detail in footer */
+footer::before {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 2px;
+    background-color: var(--amber-500);
+    margin: 0 auto var(--sp-sm);
+    border-radius: 1px;
+}
+
+footer a         { color: var(--blue-100); }
+footer a:hover   { color: var(--orange-400); }
+footer a:visited { color: var(--blue-200); }
+footer a:active  { color: var(--amber-400); }
+
+
+/* ============================================================
+   5. NAVIGATION
+   ============================================================ */
+nav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+nav a {
+    font-family: var(--font-display);
+    font-size: var(--fs-base);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--blue-100);
+    text-decoration: none;
+    padding: 0.42rem 0.9rem;
+    border-radius: var(--radius);
+    position: relative;
+    transition:
+        color var(--t-fast),
+        background-color var(--t-fast),
+        transform var(--t-fast);
+}
+
+/* Animated underline — orange on dark header */
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 0.9rem;
+    right: 0.9rem;
+    height: 2px;
+    background: linear-gradient(90deg, var(--orange-500), var(--amber-400));
+    border-radius: 1px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--t-med);
+}
+
+/* Pseudo-classes */
+nav a:hover {
+    color: var(--orange-300);
+    background-color: rgba(255,255,255,0.07);
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+nav a:hover::after { transform: scaleX(1); }
+
+nav a:focus {
+    outline: 2px solid var(--orange-400);
+    outline-offset: 2px;
+    color: var(--orange-300);
+    background-color: rgba(255,255,255,0.08);
+    text-decoration: none;
+}
+
+nav a:active {
+    background-color: rgba(255,255,255,0.12);
+    color: var(--amber-300);
+    transform: translateY(0);
+}
+
+nav a:visited { color: var(--blue-200); }
+
+
+/* ============================================================
+   6. MAIN CONTENT — HEADINGS & SECTIONS
+   ============================================================ */
+
+/* Tri-colour accent rule at top of every page's main */
+main::before {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(
+        90deg,
+        var(--blue-600)   0%,
+        var(--orange-500) 50%,
+        var(--amber-400)  100%
+    );
+    border-radius: 2px;
+    margin-bottom: var(--sp-lg);
+}
+
+main h1 {
+    color: var(--blue-800);
+    margin-bottom: var(--sp-xs);
+    position: relative;
+    display: inline-block;
+}
+
+/* Orange underline rule on h1, animates wider on hover */
+main h1::after {
+    content: '';
+    display: block;
+    width: 64px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--orange-500) 0%, var(--amber-400) 100%);
+    margin-top: 0.5rem;
+    border-radius: 2px;
+    transition: width var(--t-slow);
+}
+
+main h1:hover::after { width: 110px; }
+
+main h2 {
+    color: var(--blue-700);
+    margin-top: var(--sp-lg);
+    margin-bottom: var(--sp-sm);
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--border-soft);
+    position: relative;
+}
+
+/* Amber left-tick on h2 */
+main h2::before {
+    content: '';
+    display: inline-block;
+    width: 5px;
+    height: 0.9em;
+    background-color: var(--amber-500);
+    border-radius: 2px;
+    margin-right: 0.55rem;
+    vertical-align: middle;
+    flex-shrink: 0;
+}
+
+main h3 {
+    color: var(--blue-500);
+    margin-top: var(--sp-md);
+    margin-bottom: var(--sp-xs);
+    font-size: var(--fs-lg);
+}
+
+main h2:first-of-type { margin-top: var(--sp-md); }
+
+
+/* ============================================================
+   7. LIST STYLES
+   ============================================================ */
+main ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+main ul li {
+    padding: 0.58rem 0 0.58rem 1.7rem;
+    position: relative;
+    border-bottom: 1px solid var(--border-soft);
+    transition:
+        background-color var(--t-fast),
+        padding-left var(--t-fast);
+    border-radius: 0;
+}
+
+main ul li:last-child { border-bottom: none; }
+
+/* Orange chevron bullet */
+main ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--orange-500);
+    font-size: 0.82rem;
+    top: 0.65rem;
+    transition: transform var(--t-fast), color var(--t-fast);
+}
+
+/* Pseudo-class: hover — amber tint */
+main ul li:hover {
+    background-color: var(--amber-50);
+    padding-left: 2.1rem;
+    border-radius: var(--radius);
+}
+
+main ul li:hover::before {
+    transform: translateX(3px);
+    color: var(--amber-600);
+}
+
+/* Alternating row tint — cool blue */
+main ul li:nth-child(odd)       { background-color: rgba(228, 239, 247, 0.45); }
+main ul li:nth-child(odd):hover { background-color: var(--amber-50); }
+main ul li:last-child           { border-bottom: none; }
+
+
+/* ============================================================
+   8. ABOUT — Mission / Vision Cards
+   ============================================================ */
+main h2 + p {
+    background-color: var(--surface);
+    border-left: 4px solid var(--orange-500);
+    padding: var(--sp-sm) var(--sp-md);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    box-shadow: var(--shadow-sm);
+    font-size: var(--fs-md);
+    line-height: 1.80;
+    color: var(--text-primary);
+    margin-bottom: var(--sp-md);
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow var(--t-med), transform var(--t-med);
+}
+
+/* Amber corner glow detail */
+main h2 + p::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 60px; height: 60px;
+    background: radial-gradient(circle at top right, var(--amber-100) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+main h2 + p:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateX(4px);
+}
+
+
+/* ============================================================
+   9. GALLERY
+   ============================================================ */
+main figure {
+    background-color: var(--surface);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--t-med), box-shadow var(--t-med);
+    display: inline-block;
+    margin-bottom: var(--sp-md);
+    max-width: 315px;
+    width: 100%;
+    border: 1px solid var(--border-soft);
+}
+
+main figure:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+}
+
+main figure img {
+    width: 100%;
+    height: 208px;
+    object-fit: cover;
+    border-radius: 0;
+    display: block;
+    transition: transform var(--t-slow), filter var(--t-med);
+}
+
+main figure:hover img {
+    transform: scale(1.05);
+    filter: brightness(1.06) saturate(1.10);
+}
+
+/* Caption: dark blue → on hover shows amber accent bar */
+main figure figcaption {
+    padding: 0.65rem var(--sp-sm);
+    background-color: var(--blue-800);
+    color: var(--blue-100);
+    font-family: var(--font-display);
+    font-size: var(--fs-base);
+    letter-spacing: 0.04em;
+    border-top: 2px solid transparent;
+    transition:
+        background-color var(--t-fast),
+        border-top-color var(--t-fast);
+}
+
+main figure:hover figcaption {
+    background-color: var(--blue-700);
+    border-top-color: var(--amber-500);
+}
+
+/* Price label in orange */
+main figure figcaption strong { color: var(--orange-400); }
+
+/* Disclaimer note */
+main p em {
+    display: block;
+    background-color: var(--amber-50);
+    border: 1px solid rgba(184, 116, 0, 0.20);
+    border-radius: var(--radius);
+    padding: var(--sp-sm) var(--sp-md);
+    font-size: var(--fs-sm);
+    color: var(--amber-700);
+    font-style: normal;
+    margin-top: var(--sp-sm);
+}
+
+
+/* ============================================================
+   10. CONTACT — Map
+   ============================================================ */
+main iframe {
+    width: 100%;
+    max-width: 700px;
+    height: 420px;
+    border: 0;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    display: block;
+    margin-top: var(--sp-sm);
+    transition: box-shadow var(--t-med);
+    border: 2px solid var(--border-soft);
+}
+
+main iframe:hover { box-shadow: var(--shadow-lg); }
+main iframe:focus { outline: 2px solid var(--orange-500); outline-offset: 4px; }
+
+/* Contact list strong labels */
+main ul li strong {
+    font-family: var(--font-display);
+    font-size: var(--fs-base);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--blue-800);
+    margin-right: 0.4rem;
+}
+
+
+/* ============================================================
+   11. NEWS PAGE
+   ============================================================ */
+/* Amber HR rule */
+hr[width="50%"] {
+    width: 50%;
+    max-width: 360px;
+    margin: var(--sp-md) 0;
+    border: none;
+    border-top: 3px solid var(--amber-400);
+}
+
+/* CTA external link — orange to amber gradient on hover */
+main p > a[href^="https"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    background-color: var(--blue-700);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: var(--fs-base);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding: 0.72rem 1.5rem;
+    border-radius: var(--radius);
+    text-decoration: none;
+    border: 2px solid var(--blue-600);
+    transition:
+        background-color var(--t-fast),
+        border-color var(--t-fast),
+        transform var(--t-fast),
+        box-shadow var(--t-fast);
+}
+
+main p > a[href^="https"]::after {
+    content: '→';
+    transition: transform var(--t-med);
+}
+
+main p > a[href^="https"]:hover {
+    background-color: var(--orange-500);
+    border-color: var(--orange-400);
+    color: #fff;
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(232, 99, 10, 0.30);
+}
+
+main p > a[href^="https"]:hover::after { transform: translateX(5px); }
+
+main p > a[href^="https"]:visited {
+    background-color: var(--blue-600);
+    border-color: var(--blue-500);
+    color: #fff;
+}
+
+main p > a[href^="https"]:active {
+    background-color: var(--orange-600);
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+main p > a[href^="https"]:focus {
+    outline: 2px solid var(--orange-500);
+    outline-offset: 3px;
+}
+
+
+/* ============================================================
+   12. HOME PAGE — Hero & Marquee
+   ============================================================ */
+h1[align="center"] {
+    text-align: center;
+    font-size: var(--fs-3xl);
+    color: var(--blue-800);
+}
+
+h1[align="center"] u {
+    text-decoration: none;
+    border-bottom: 4px solid var(--orange-500);
+    padding-bottom: 3px;
+}
+
+h3[align="center"] i {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-weight: 300;
+    font-size: var(--fs-lg);
+    color: var(--text-muted);
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+}
+
+p[align="center"] {
+    text-align: center;
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: var(--fs-md);
+    color: var(--text-muted);
+}
+
+/* Marquee — dark blue background, orange glow on hover */
+marquee {
+    display: block;
+    background: linear-gradient(
+        135deg,
+        var(--blue-900) 0%,
+        var(--blue-800) 60%,
+        var(--blue-700) 100%
+    );
+    border-radius: var(--radius-lg);
+    padding: var(--sp-sm) 0;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.06);
+}
+
+marquee img {
+    display: inline-block;
+    width: 255px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    margin: 0 var(--sp-sm);
+    border: 2px solid rgba(255,255,255,0.07);
+    transition: border-color var(--t-fast), transform var(--t-fast);
+    vertical-align: middle;
+}
+
+marquee img:hover {
+    border-color: var(--orange-500);
+    transform: scale(1.04);
+}
+
+
+/* ============================================================
+   13. PSEUDO-CLASSES — Comprehensive Coverage
+   ============================================================ */
+main a:link    { color: var(--orange-500); font-weight: 500; }
+main a:visited { color: var(--blue-400); }
+main a:hover   { color: var(--orange-600); text-decoration: underline; }
+
+main a:focus {
+    outline: 2px dashed var(--orange-500);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+main a:active  { color: var(--orange-700); opacity: 0.80; }
+
+main p:first-of-type  { font-size: var(--fs-md); color: var(--text-body); }
+main h2:first-of-type { margin-top: var(--sp-md); }
+
+
+/* ============================================================
+   14. DECORATION & COLOUR — Section dividers, accents
+   ============================================================ */
+
+/* Amber tag badge for h3 headings in news */
+main h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+main h3::before {
+    content: '';
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background-color: var(--amber-400);
+    border-radius: 2px;
+    flex-shrink: 0;
+    transform: rotate(45deg);
+}
+
+/* Warm earthy surface tint on body */
+body {
+    background-image:
+        linear-gradient(
+            rgba(228, 239, 247, 0.55) 0px,
+            rgba(228, 239, 247, 0.55) 1px,
+            transparent 1px
+        );
+    background-size: 100% 52px;
+    background-attachment: fixed;
+}
+
+
+/* ============================================================
+   15. RESPONSIVE DESIGN — MEDIA QUERIES
+   ============================================================ */
+
+/* ── TABLET LANDSCAPE: 1024px ── */
+@media screen and (max-width: 1024px) {
+    :root {
+        --fs-3xl: 2.4rem;
+        --fs-2xl: 1.9rem;
+        --sp-xl:  3rem;
+        --sp-lg:  1.8rem;
+    }
+
+    header { padding: var(--sp-sm) var(--sp-md); }
+    main, footer { padding-left: var(--sp-md); padding-right: var(--sp-md); }
+
+    header img { width: 62px; height: 62px; }
+    nav a      { font-size: var(--fs-sm); padding: 0.38rem 0.72rem; }
+
+    main figure { max-width: 280px; }
+    main iframe { height: 350px; }
+    marquee img { width: 215px; height: 155px; }
+}
+
+
+/* ── TABLET PORTRAIT: 768px ── */
+@media screen and (max-width: 768px) {
+    :root {
+        --fs-3xl: 1.95rem;
+        --fs-2xl: 1.60rem;
+        --fs-xl:  1.38rem;
+        --fs-lg:  1.16rem;
+        --fs-md:  0.97rem;
+        --sp-xl:  2.4rem;
+        --sp-lg:  1.5rem;
+        --sp-md:  1.1rem;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.55rem;
+        padding: var(--sp-sm) var(--sp-md);
+        position: relative;
+        top: 0;
+    }
+
+    header img { width: 54px; height: 54px; }
+
+    header div[align="right"] {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 2px;
+        justify-content: flex-start;
+    }
+
+    nav a { font-size: 0.78rem; padding: 0.32rem 0.62rem; letter-spacing: 0.04em; }
+
+    /* Adjust typography */
+    h1 { font-size: var(--fs-2xl); }
+    h2 { font-size: var(--fs-xl);  }
+    h3 { font-size: var(--fs-lg);  }
+    p, li { font-size: var(--fs-md); line-height: 1.72; }
+
+    main { padding-top: var(--sp-lg); padding-bottom: var(--sp-lg); }
+
+    /* Gallery — two columns */
+    main figure {
+        max-width: 47%;
+        margin-right: 2%;
+        vertical-align: top;
+    }
+
+    main iframe  { width: 100%; height: 295px; }
+    marquee img  { width: 182px; height: 130px; margin: 0 0.4rem; }
+
+    body { background-size: 100% 44px; }
+}
+
+
+/* ── MOBILE: 480px ── */
+@media screen and (max-width: 480px) {
+    :root {
+        --fs-3xl:  1.70rem;
+        --fs-2xl:  1.44rem;
+        --fs-xl:   1.22rem;
+        --fs-lg:   1.08rem;
+        --fs-md:   0.92rem;
+        --fs-base: 0.90rem;
+        --sp-xl:   2rem;
+        --sp-lg:   1.3rem;
+        --sp-md:   0.95rem;
+        --sp-sm:   0.7rem;
+    }
+
+    header, main, footer {
+        padding-left: var(--sp-md);
+        padding-right: var(--sp-md);
+    }
+
+    header { gap: 0.4rem; top: 0; }
+    header img { width: 48px; height: 48px; }
+
+    /* Mobile nav — full-width grid */
+    nav {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 2px;
+    }
+
+    nav a {
+        font-size: 0.60rem;
+        padding: 0.4rem 0.15rem;
+        text-align: center;
+        letter-spacing: 0.02em;
+        border-radius: 4px;
+        background-color: var(--blue-700);
+        color: var(--blue-100);
+        transition: background-color var(--t-fast), color var(--t-fast);
+    }
+
+    nav a::after { display: none; }
+
+    nav a:hover {
+        background-color: var(--orange-500);
+        color: #fff;
+        transform: none;
+    }
+
+    nav a:visited {
+        background-color: var(--blue-600);
+        color: var(--blue-200);
+    }
+
+    nav a:active {
+        background-color: var(--amber-600);
+        color: #fff;
+    }
+
+    /* Gallery — single column */
+    main figure {
+        max-width: 100%;
+        width: 100%;
+        margin-right: 0;
+        display: block;
+    }
+
+    main figure img { height: 175px; }
+    main iframe     { height: 255px; }
+
+    main h1::after  { width: 42px; height: 3px; }
+
+    main h2 + p {
+        padding: var(--sp-xs) var(--sp-sm);
+        font-size: 0.9rem;
+    }
+
+    main h2 + p:hover { transform: none; }
+
+    /* Full-width CTA button */
+    main p > a[href^="https"] {
+        display: flex;
+        width: 100%;
+        justify-content: center;
+        padding: 0.72rem 1rem;
+    }
+
+    footer { font-size: 0.6rem; letter-spacing: 0.08em; padding: var(--sp-sm); }
+
+    /* Remove bg grid & top stripe on mobile */
+    body { background-image: none; }
+    body::before { display: none; }
+}
+
+
+/* ── EXTRA SMALL: 360px ── */
+@media screen and (max-width: 360px) {
+    :root { --fs-3xl: 1.42rem; }
+    nav { grid-template-columns: repeat(3, 1fr); }
+    h1  { font-size: 1.28rem; }
+}
+
+
+/* ============================================================
+   16. PRINT STYLES
+   ============================================================ */
+@media print {
+    header  { position: static; box-shadow: none; background: #fff; border-bottom: 1px solid #000; }
+    nav, marquee, main iframe { display: none; }
+    body    { background: #fff; color: #000; font-size: 12pt; }
+    body::before { display: none; }
+    footer  { background: transparent; color: #000; border-top: 1px solid #000; }
+    footer::before { display: none; }
+    main    { padding: 0; }
+    a::after { content: " (" attr(href) ")"; font-size: 0.8em; color: #555; }
+}
